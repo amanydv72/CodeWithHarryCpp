@@ -1,13 +1,15 @@
+// Demonstrates nesting of member functions - calling one member function from another
 #include<iostream>
 #include<string>
 using namespace std;
 
 class binary{
     private:
-        void check();       // is a private function
+        void check();       // Private function - only accessible within class
+        
     public:
-        string s;
-        void getS();        // are public functions
+        string s;           // Public variable
+        void getS();        // Public functions
         void rev();
         void display();
 };
@@ -15,21 +17,25 @@ class binary{
 void binary :: getS(){
     cout<<"Enter a binary number: ";
     cin>>s;
-    check();        // this private function can be used from here
-    // validity of entered binary number will be checked in this same function
-    // didn't even need to mention the object here
-    // this is called nesting of member functions
+    check();        // Call private function from within public function
+    // This is nesting of member functions - one function calling another
+    // Don't need to use object name here (already inside class)
+    // Validates the binary number in the same function call
 }
+
 void binary :: check(){
+    // Check if entered string contains only 0s and 1s
     for(int i=0; i<s.length(); i++){
         if(s.at(i)!='0' && s.at(i)!='1'){
             cout<<"Incorrect binary number entered.\n";
-            exit(0);
+            exit(0);    // Exit program if invalid
         }
     }
     cout<<"Valid binary number entered.\n";
 }
+
 void binary :: rev(){
+    // Calculate one's complement (flip all bits)
     for(int i=0; i<s.length(); i++){
         if(s.at(i)=='0'){
             s.at(i)='1';
@@ -39,20 +45,33 @@ void binary :: rev(){
         }
     }
 }
+
 void binary :: display(){
     cout<<"It's one's compliment is: ";
-    // for (int i=0; i<s.length(); i++){
-    //     cout<<s.at(i);
-    // }
+    // Can directly print the string instead of char by char
     cout<<s;
     cout<<endl;
 }
 
 int main(){
-    binary num;     // binary is class and num is an object
-    num.getS();
-    // num.check();     // private function is inaccesible from here
-    num.rev();
-    num.display();
+    binary num;     // binary is class name, num is object
+    num.getS();     // Takes input and validates
+    // num.check();     // ERROR: Private function is inaccessible from outside class
+    num.rev();      // Calculates one's complement
+    num.display();  // Displays result
     return 0;
 }
+
+/*
+Concepts Learned:
+- Nesting: a member function can call another member function of the same class.
+- Private functions can be called by public functions within the class.
+- Object name is not needed when calling member functions from within the class.
+- Useful for helper functions that shouldn't be accessed directly from outside.
+
+Key Points To Remember:
+- Private functions provide internal functionality not exposed to users.
+- Public functions can use private functions freely.
+- This design pattern enhances encapsulation and security.
+- Common pattern: public interface functions call private implementation functions.
+*/

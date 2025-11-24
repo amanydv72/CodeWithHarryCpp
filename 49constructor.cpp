@@ -1,3 +1,4 @@
+// Introduction to constructors - special functions that initialize objects automatically
 #include<iostream>
 using namespace std;
 
@@ -11,21 +12,37 @@ class complex{
         void dispData(){
             cout<<"The complex num is: "<<real<<" + "<<img<<"i"<<endl;
         }
-        complex(void);      // constructor declaration (must always be in the public section of the class)
+        complex(void);      // Constructor declaration (must be in public section)
 };
 
-complex :: complex(void){       // does not have return types
-// default constructor: because it takes no parameters
-    real = 0;
+// Constructor definition - has same name as class, no return type
+complex :: complex(void){       
+    // Default constructor - takes no parameters
+    real = 0;       // Initialize members to default values
     img = 0;
-    // cout<<"Hello World"<<endl;       // will be printed wherever an object of this class is declared
+    // cout<<"Hello World"<<endl;   // Executes automatically when object is created
 }
 
 int main(){
-    complex c1, c2, c3;     // costructors are automatically invoked while making objects
-    c1.dispData();
-    c2.setData(3,4);
+    complex c1, c2, c3;     // Constructors automatically invoked when objects are created
+    c1.dispData();          // Shows default values (0 + 0i)
+    c2.setData(3,4);        // Override default values
     c2.dispData();
-    c3.dispData();
+    c3.dispData();          // Shows default values
     return 0;
 }
+
+/*
+Concepts Learned:
+- Constructor is a special function that runs automatically when object is created.
+- Has same name as the class.
+- No return type (not even void).
+- Default constructor takes no parameters.
+- Used to initialize object data members.
+
+Key Points To Remember:
+- Constructors must be in public section.
+- Called automatically - you don't call them explicitly.
+- Default constructor: no parameters.
+- If you don't write a constructor, C++ provides a default one.
+*/

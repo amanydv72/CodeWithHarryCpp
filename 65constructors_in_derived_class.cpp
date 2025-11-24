@@ -1,26 +1,31 @@
+// Constructors in derived class - calling base class constructors
 #include<iostream>
 using namespace std;
 /*
-    Case1:
+Constructor Execution Order Rules:
+    Case 1:
     class B: public A{
-    // Order of execution of constructor -> first A() then B()
+    // Order: First A() constructor, then B() constructor
     };
 
-    Case2:
+    Case 2:
     class A: public B, public C{
-        // Order of execution of constructor -> B() then C() and A()
+    // Order: B() then C() and finally A()
+    // Left to right in inheritance list
     };
 
-    Case3:
+    Case 3:
     class A: public B, virtual public C{
-        // Order of execution of constructor -> C() then B() and A()
+    // Order: C() (virtual base first), then B(), then A()
+    // Virtual base classes are initialized first
     };
 */
 
+// First base class
 class base1{
     int b1;
     public:
-        base1(int i){       // constructor for base class base1
+        base1(int i){       // Parametrized constructor for base1
             b1 = i;
             cout<<"Contructor for base1 called."<<endl;
         }
@@ -28,10 +33,12 @@ class base1{
             cout<<"The value of base1 int is "<<b1<<endl;
         }
 };
+
+// Second base class
 class base2{
     int b2;
     public:
-        base2(int i){       // constructor for base class base2
+        base2(int i){       // Parametrized constructor for base2
             b2 = i;
             cout<<"Contructor for base2 called."<<endl;
         }
@@ -40,16 +47,19 @@ class base2{
         }
 };
 
+// Derived class inheriting from both base1 and base2
 class derived: public base1, public base2{
     int d1, d2;
     public:
-        derived(int a, int b, int c, int d): base1(a), base2(b){       // derived class' constructor
+        // Derived class constructor with initialization list
+        derived(int a, int b, int c, int d): base1(a), base2(b){
 
-        // base class' constructors can be invoked as shown above using derived class' constructor
-        // base class' constructors base1(int) and base2(int) are getting called here
+        // Base class constructors can be invoked using initialization list
+        // base1(a) and base2(b) are being called here
+        // This passes 'a' to base1's constructor and 'b' to base2's constructor
 
-        // Constructors are not members, so they are not inherited by subclasses,
-        // but the constructor of the superclass can be invoked from the subclass.
+        // Constructors are not members, so they are NOT inherited by derived classes
+        // But base class constructors can be invoked from derived class constructor
         
             d1 = c;
             d2 = d;
@@ -62,7 +72,7 @@ class derived: public base1, public base2{
 };
 
 int main(){
-    derived d(3, 4, 5, 6);
+    derived d(3, 4, 5, 6);      // Calls: base1(3), base2(4), then derived constructor
     d.print_base1();
     d.print_base2();
     d.print_derived();
@@ -71,19 +81,38 @@ int main(){
 
 /*
 NOTE:
-derived class' constrcutor by default calls base class' default constructor
+Derived class constructor by default calls base class DEFAULT constructor.
 
-in case you made a parametrized constructor in base class, and didn't make a default one
-then there will be no default constructors in the base class
+If you created a parametrized constructor in base class and didn't make a default one,
+then there will be NO default constructor in the base class.
 
-as compiler only provides a default constructor when we don't define any constructors by ourselves
+Compiler only provides a default constructor when we don't define any constructors ourselves.
 
-so in that case, derived class' constructor won't be able to call the default constructor of the base class
-that will lead to compile-time error
-so to avoid that compile-time error,
-we call the parametrized constrcutors of the base class using the derived class' constructor
+So in that case, derived class constructor won't be able to call the default constructor of base class.
+This will lead to compile-time error.
 
-as shown in line 46
+To avoid this error, we explicitly call the parametrized constructors of base classes
+using the derived class constructor with initialization list.
 
-SUCH IS THE CONCEPT OF CONSTRUCTORS IN DERIVED CLASS
+As shown in line 47: derived(int a, int b, int c, int d): base1(a), base2(b)
+
+This is the concept of CONSTRUCTORS IN DERIVED CLASS.
+*/
+
+/*
+Concepts Learned:
+- Derived class constructors can call base class constructors using initialization list.
+- Syntax: Derived(params) : Base1(args), Base2(args) { body }
+- Constructors are NOT inherited, but can be invoked.
+- Execution order: Base class constructors first, then derived class constructor.
+- Without explicit call, compiler tries to call default base constructor.
+- If no default base constructor exists, must use initialization list.
+
+Key Points To Remember:
+- Constructors not inherited but can be called explicitly.
+- Use initialization list to pass arguments to base class constructors.
+- Execution order: left to right in inheritance list, then derived.
+- Virtual base class constructors called first (if any).
+- Syntax: DerivedConstructor(params) : Base1(args1), Base2(args2) { }
+- Essential when base classes have only parametrized constructors.
 */
